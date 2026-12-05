@@ -4,6 +4,8 @@ import { HomePage } from '../pages/HomePage'
 import { OpeningsPage } from '../pages/OpeningsPage'
 import { PuzzlesPage } from '../pages/PuzzlesPage'
 import { BoardPage } from '../pages/BoardPage'
+import { CoursePage } from '../pages/CoursePage'
+import { TrainerPage } from '../pages/TrainerPage'
 import { StatsPage } from '../pages/StatsPage'
 import { SettingsPage } from '../pages/SettingsPage'
 
@@ -15,6 +17,8 @@ export function App() {
         <Route element={<Layout />}>
           <Route index element={<HomePage />} />
           <Route path="zahajeni" element={<OpeningsPage />} />
+          <Route path="zahajeni/kurz/:id" element={<CoursePage />} />
+          <Route path="zahajeni/trenink" element={<TrainerPage />} />
           <Route path="puzzly" element={<PuzzlesPage />} />
           <Route path="sachovnice" element={<BoardPage />} />
           <Route path="statistiky" element={<StatsPage />} />

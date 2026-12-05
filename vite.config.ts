@@ -7,6 +7,8 @@ import tailwindcss from '@tailwindcss/vite'
 export default defineConfig({
   base: '/sachovy-trener/',
   plugins: [react(), tailwindcss()],
+  // Databáze zahájení (openings.json) je samostatný, líně načítaný chunk ~450 kB.
+  build: { chunkSizeWarningLimit: 600 },
   test: {
     environment: 'jsdom',
     setupFiles: ['./src/test/setup.ts'],
