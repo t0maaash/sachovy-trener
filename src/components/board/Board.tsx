@@ -18,6 +18,8 @@ export interface BoardProps {
   interactive?: boolean
   /** Vrací true, pokud byl tah přijat. */
   onMove?: (from: Square, to: Square, promotion?: PromotionPiece) => boolean
+  /** Šipky (např. nápověda dalšího tahu) */
+  arrows?: { from: string; to: string; color?: string }[]
 }
 
 const LAST_MOVE: CSSProperties = { backgroundColor: 'rgba(205, 210, 106, 0.6)' }
@@ -38,6 +40,7 @@ export function Board({
   lastMove,
   interactive = true,
   onMove,
+  arrows = [],
 }: BoardProps) {
   const [selected, setSelected] = useState<Square | null>(null)
   const [pending, setPending] = useState<{ from: Square; to: Square } | null>(null)
@@ -114,6 +117,11 @@ export function Board({
           lightSquareStyle: { backgroundColor: '#eeeed2' },
           boardStyle: { borderRadius: '6px', boxShadow: '0 4px 14px rgba(0,0,0,0.25)' },
           animationDurationInMs: 200,
+          arrows: arrows.map((a) => ({
+            startSquare: a.from,
+            endSquare: a.to,
+            color: a.color ?? 'rgba(21, 128, 61, 0.8)',
+          })),
         }}
       />
       {pending && (

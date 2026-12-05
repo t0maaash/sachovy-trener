@@ -138,11 +138,11 @@ Profile      { puzzleRating, ratingDeviation, volatility, streak, lastActiveDay,
 
 ### Fáze 2 – Zahájení (1–2 týdny)
 
-- [ ] Skript `build-openings.ts` – import dat z lichess-org/chess-openings
-- [ ] Knihovna zahájení s vyhledáváním a filtry
-- [ ] Výukový režim s komentáři (začít s ~20 nejčastějšími zahájeními: Italská, Španělská, Sicilská, Francouzská, Caro‑Kann, Dámský gambit, Londýnský systém, Královská indická…)
-- [ ] Drill režim
-- [ ] Vlastní repertoár + import PGN
+- [x] Skript `scripts/build-openings.mjs` – import dat z lichess-org/chess-openings
+- [x] Knihovna zahájení s vyhledáváním a filtry
+- [x] Výukový režim s komentáři (zatím 12 kurzů, cíl ~20 nejčastějších zahájení: Italská, Španělská, Sicilská, Francouzská, Caro‑Kann, Dámský gambit, Londýnský systém, Královská indická…)
+- [x] Drill režim
+- [x] Vlastní repertoár + import PGN
 
 ### Fáze 3 – Puzzly (1–2 týdny)
 
