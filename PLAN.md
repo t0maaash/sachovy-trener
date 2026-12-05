@@ -6,12 +6,12 @@ Webová aplikace (instalovatelná jako PWA na mobil i PC), která učí **šacho
 
 ## 1. Cíle
 
-| Cíl | Jak poznáme, že je splněn |
-|---|---|
-| Naučit uživatele repertoár zahájení | Uživatel zahraje naučenou variantu z paměti bez chyby |
-| Zlepšit taktické vidění | Rostoucí „puzzle rating“ a úspěšnost |
-| Udržet motivaci | Denní série (streak), denní cíl, přehledné statistiky |
-| Jednoduchost | Žádná registrace nutná, vše funguje lokálně v prohlížeči |
+| Cíl                                 | Jak poznáme, že je splněn                                |
+| ----------------------------------- | -------------------------------------------------------- |
+| Naučit uživatele repertoár zahájení | Uživatel zahraje naučenou variantu z paměti bez chyby    |
+| Zlepšit taktické vidění             | Rostoucí „puzzle rating“ a úspěšnost                     |
+| Udržet motivaci                     | Denní série (streak), denní cíl, přehledné statistiky    |
+| Jednoduchost                        | Žádná registrace nutná, vše funguje lokálně v prohlížeči |
 
 **Mimo rozsah první verze:** hra proti lidem online, turnaje, chat.
 
@@ -20,6 +20,7 @@ Webová aplikace (instalovatelná jako PWA na mobil i PC), která učí **šacho
 ## 2. Funkce
 
 ### 2.1 Modul Zahájení
+
 - **Knihovna zahájení** – strom zahájení (ECO kódy A00–E99) s názvy v češtině i angličtině, filtr podle barvy (bílý / černý) a úrovně.
 - **Výukový režim** – aplikace přehrává tahy varianty a u klíčových tahů ukazuje krátké vysvětlení („proč tento tah“: kontrola centra, vývin, typický plán).
 - **Procvičovací režim (drill)** – uživatel hraje za svou barvu, soupeřovy tahy hraje aplikace. Při chybě ukáže správný tah a variantu zařadí k opakování.
@@ -28,17 +29,19 @@ Webová aplikace (instalovatelná jako PWA na mobil i PC), která učí **šacho
 - **Průzkumník** – volné tahání figur ve stromu zahájení se statistikou, jak často se varianta hraje.
 
 ### 2.2 Modul Puzzly
+
 - **Databáze puzzlů** – Lichess puzzle database (licence CC0, ~4 mil. pozic s ratingem a tématy). Do aplikace se přibalí vybraná podmnožina (např. 50–100 tis.), zbytek lze stahovat po balících.
 - **Adaptivní obtížnost** – uživatel má vlastní rating (Glicko‑2), dostává puzzly odpovídající jeho úrovni.
 - **Tematický trénink** – vidlička, vazba, odtažný šach, mat na poslední řadě, oběť dámy, koncovky…
 - **Režimy:**
-  - *Klasický* – bez časového limitu, s nápovědou.
-  - *Na čas (Rush)* – co nejvíc puzzlů za 3 / 5 minut.
-  - *Denní puzzle* – jeden vybraný puzzle denně.
-  - *Opakování chyb* – puzzly, které uživatel pokazil, se vracejí.
+  - _Klasický_ – bez časového limitu, s nápovědou.
+  - _Na čas (Rush)_ – co nejvíc puzzlů za 3 / 5 minut.
+  - _Denní puzzle_ – jeden vybraný puzzle denně.
+  - _Opakování chyb_ – puzzly, které uživatel pokazil, se vracejí.
 - **Nápověda a rozbor** – zvýraznění figury, kterou táhnout; po vyřešení možnost prohlédnout variantu a pozici s analýzou motoru.
 
 ### 2.3 Společné
+
 - **Šachovnice** – tahání i klikání, animace, zvýraznění posledního tahu a legálních tahů, otočení desky, zvuky.
 - **Analýza motorem** – Stockfish (WebAssembly) běžící v prohlížeči ve Web Workeru.
 - **Profil a statistiky** – rating puzzlů v čase, úspěšnost podle témat, naučené varianty, denní série.
@@ -49,24 +52,25 @@ Webová aplikace (instalovatelná jako PWA na mobil i PC), která učí **šacho
 
 ## 3. Technologie
 
-| Oblast | Volba | Proč |
-|---|---|---|
-| Frontend | **React + TypeScript + Vite** | Rychlý vývoj, typová bezpečnost |
-| Styl | Tailwind CSS | Rychlé responzivní UI |
-| Pravidla šachu | **chess.js** | Validace tahů, FEN/PGN, detekce matu |
-| Šachovnice | **react-chessboard** (MIT) | Hotová komponenta s drag & drop |
-| Motor | **stockfish.wasm** ve Web Workeru | Analýza offline v prohlížeči |
-| Úložiště | **IndexedDB přes Dexie.js** | Velká data (puzzly, kartičky) lokálně |
-| Stav aplikace | Zustand | Jednoduchý globální stav |
-| Opakování | **ts-fsrs** | Moderní algoritmus spaced repetition |
-| Rating | Glicko‑2 (vlastní implementace) | Stejný princip jako Lichess |
-| PWA | vite-plugin-pwa | Instalace a offline režim |
-| Testy | Vitest + Testing Library, Playwright (E2E) | Unit i end‑to‑end testy |
-| CI/CD | GitHub Actions → GitHub Pages | Automatický build a nasazení zdarma |
+| Oblast         | Volba                                      | Proč                                  |
+| -------------- | ------------------------------------------ | ------------------------------------- |
+| Frontend       | **React + TypeScript + Vite**              | Rychlý vývoj, typová bezpečnost       |
+| Styl           | Tailwind CSS                               | Rychlé responzivní UI                 |
+| Pravidla šachu | **chess.js**                               | Validace tahů, FEN/PGN, detekce matu  |
+| Šachovnice     | **react-chessboard** (MIT)                 | Hotová komponenta s drag & drop       |
+| Motor          | **stockfish.wasm** ve Web Workeru          | Analýza offline v prohlížeči          |
+| Úložiště       | **IndexedDB přes Dexie.js**                | Velká data (puzzly, kartičky) lokálně |
+| Stav aplikace  | Zustand                                    | Jednoduchý globální stav              |
+| Opakování      | **ts-fsrs**                                | Moderní algoritmus spaced repetition  |
+| Rating         | Glicko‑2 (vlastní implementace)            | Stejný princip jako Lichess           |
+| PWA            | vite-plugin-pwa                            | Instalace a offline režim             |
+| Testy          | Vitest + Testing Library, Playwright (E2E) | Unit i end‑to‑end testy               |
+| CI/CD          | GitHub Actions → GitHub Pages              | Automatický build a nasazení zdarma   |
 
 **Volitelný backend (fáze 6):** Supabase (autentizace + Postgres) pro synchronizaci pokroku mezi zařízeními.
 
 **Zdroje dat:**
+
 - Zahájení: [lichess-org/chess-openings](https://github.com/lichess-org/chess-openings) (CC0) – názvy, ECO kódy, tahy.
 - Puzzly: [database.lichess.org](https://database.lichess.org/#puzzles) (CC0) – CSV s FEN, řešením, ratingem a tématy.
 
@@ -111,6 +115,7 @@ Profile      { puzzleRating, ratingDeviation, volatility, streak, lastActiveDay,
 ```
 
 ### Klíčové toky
+
 1. **Drill zahájení:** vyber kartičky s `due <= dnes` → nastav pozici → uživatel táhne → porovnání s `expectedMove` → FSRS ohodnocení (Again / Good) → další kartička.
 2. **Puzzle:** vyber puzzle s ratingem ≈ rating uživatele ± 100 (a nevyřešený) → aplikace zahraje první tah soupeře → uživatel hledá řešení → Glicko‑2 aktualizace → uložení pokusu.
 
@@ -119,17 +124,20 @@ Profile      { puzzleRating, ratingDeviation, volatility, streak, lastActiveDay,
 ## 5. Fáze vývoje
 
 ### Fáze 0 – Příprava (1–2 dny)
-- [ ] Inicializace projektu (Vite + React + TS), ESLint, Prettier, Tailwind
-- [ ] GitHub Actions: lint + testy + build, nasazení na GitHub Pages
-- [ ] Základní layout a navigace (Domů / Zahájení / Puzzly / Statistiky / Nastavení)
+
+- [x] Inicializace projektu (Vite + React + TS), ESLint, Prettier, Tailwind
+- [x] GitHub Actions: lint + testy + build, nasazení na GitHub Pages
+- [x] Základní layout a navigace (Domů / Zahájení / Puzzly / Statistiky / Nastavení)
 
 ### Fáze 1 – Šachovnice a pravidla (3–4 dny)
-- [ ] Komponenta `Board` nad react-chessboard + chess.js
-- [ ] Legální tahy, proměna pěšce, zvýraznění, otočení desky, zvuky
-- [ ] Načtení pozice z FEN / PGN, procházení tahů vpřed/vzad
-- [ ] Unit testy logiky
+
+- [x] Komponenta `Board` nad react-chessboard + chess.js
+- [x] Legální tahy, proměna pěšce, zvýraznění, otočení desky, zvuky
+- [x] Načtení pozice z FEN / PGN, procházení tahů vpřed/vzad
+- [x] Unit testy logiky
 
 ### Fáze 2 – Zahájení (1–2 týdny)
+
 - [ ] Skript `build-openings.ts` – import dat z lichess-org/chess-openings
 - [ ] Knihovna zahájení s vyhledáváním a filtry
 - [ ] Výukový režim s komentáři (začít s ~20 nejčastějšími zahájeními: Italská, Španělská, Sicilská, Francouzská, Caro‑Kann, Dámský gambit, Londýnský systém, Královská indická…)
@@ -137,6 +145,7 @@ Profile      { puzzleRating, ratingDeviation, volatility, streak, lastActiveDay,
 - [ ] Vlastní repertoár + import PGN
 
 ### Fáze 3 – Puzzly (1–2 týdny)
+
 - [ ] Skript `build-puzzles.ts` – stažení, filtrace (popularita, počet her), rozdělení podle ratingu do balíků
 - [ ] Import do IndexedDB při prvním spuštění (s progress barem)
 - [ ] Řešení puzzlu (tah soupeře → tahy uživatele → kontrola)
@@ -144,12 +153,14 @@ Profile      { puzzleRating, ratingDeviation, volatility, streak, lastActiveDay,
 - [ ] Tematický trénink, režim Rush, denní puzzle, opakování chyb
 
 ### Fáze 4 – Opakování a pokrok (1 týden)
+
 - [ ] FSRS plánovač pro zahájení i chybné puzzly
 - [ ] Domovská obrazovka „Dnes“: X kartiček k opakování, Y puzzlů do denního cíle
 - [ ] Statistiky a grafy (rating v čase, úspěšnost podle témat)
 - [ ] Denní série a jednoduché odznaky
 
 ### Fáze 5 – Motor, PWA a vyladění (1 týden)
+
 - [ ] Stockfish ve Web Workeru, analýza po puzzlu / v průzkumníku
 - [ ] PWA: manifest, ikony, offline cache, instalace
 - [ ] Responzivita (mobil), přístupnost (ovládání klávesnicí), CZ/EN překlady
@@ -157,6 +168,7 @@ Profile      { puzzleRating, ratingDeviation, volatility, streak, lastActiveDay,
 - [ ] Export/import pokroku do souboru (záloha)
 
 ### Fáze 6 – Volitelné rozšíření
+
 - [ ] Účty a synchronizace přes Supabase
 - [ ] Import vlastních partií z Lichess/Chess.com API a nalezení chyb v zahájení
 - [ ] Hra proti motoru s nastavitelnou silou od zvolené pozice zahájení
@@ -168,12 +180,12 @@ Profile      { puzzleRating, ratingDeviation, volatility, streak, lastActiveDay,
 
 ## 6. Rizika
 
-| Riziko | Řešení |
-|---|---|
+| Riziko                               | Řešení                                                                |
+| ------------------------------------ | --------------------------------------------------------------------- |
 | Velikost databáze puzzlů (stovky MB) | Přibalit jen startovní balík, další stahovat po částech podle ratingu |
-| Výkon IndexedDB při importu | Hromadné vkládání (`bulkAdd`) ve Web Workeru |
-| Licence Stockfish (GPL) | Projekt pod GPLv3, nebo motor jako volitelný modul |
-| Kvalita výukových komentářů | Začít s malým počtem ručně psaných komentářů k nejčastějším zahájením |
+| Výkon IndexedDB při importu          | Hromadné vkládání (`bulkAdd`) ve Web Workeru                          |
+| Licence Stockfish (GPL)              | Projekt pod GPLv3, nebo motor jako volitelný modul                    |
+| Kvalita výukových komentářů          | Začít s malým počtem ručně psaných komentářů k nejčastějším zahájením |
 
 ---
 
