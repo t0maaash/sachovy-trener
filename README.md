@@ -8,7 +8,7 @@ Webová aplikace (PWA) pro učení **šachových zahájení** a trénink **šach
 
 Podrobný plán vývoje najdeš v [PLAN.md](PLAN.md).
 
-**Stav:** hotové fáze 0–2: kostra aplikace, šachovnice a modul zahájení (12 kurzů s komentáři, knihovna 3 865 variant, výuka, procvičování, vlastní repertoár).
+**Stav:** hotové fáze 0–3: kostra aplikace, šachovnice, modul zahájení (12 kurzů s komentáři, knihovna 3 865 variant, výuka, procvičování, vlastní repertoár) a puzzly (~14 600 puzzlů, rating Glicko‑2, témata, Rush, denní puzzle, opakování chyb).
 
 ## Spuštění
 
@@ -21,6 +21,7 @@ npm test          # testy (Vitest)
 npm run lint      # ESLint
 npm run build     # produkční build do složky dist/
 npm run data:openings  # znovu stáhne databázi zahájení z Lichess
+npm run data:puzzles   # znovu vybere puzzly z Lichess puzzle database
 ```
 
 ## Nasazení
@@ -30,7 +31,8 @@ V nastavení repozitáře je potřeba jednou zapnout **Settings → Pages → So
 
 ## Data
 
-Databáze zahájení pochází z [lichess-org/chess-openings](https://github.com/lichess-org/chess-openings) (CC0).
+Databáze zahájení pochází z [lichess-org/chess-openings](https://github.com/lichess-org/chess-openings) (CC0),
+puzzly z [Lichess puzzle database](https://database.lichess.org/#puzzles) (CC0).
 
 ## Technologie
 

@@ -1,0 +1,36 @@
+{
+  "version": "2026-12-05",
+  "count": 14647,
+  "packs": [
+    {
+      "file": "pack-1.json",
+      "count": 3600,
+      "minRating": 400,
+      "maxRating": 999
+    },
+    {
+      "file": "pack-2.json",
+      "count": 2400,
+      "minRating": 1000,
+      "maxRating": 1399
+    },
+    {
+      "file": "pack-3.json",
+      "count": 2400,
+      "minRating": 1400,
+      "maxRating": 1799
+    },
+    {
+      "file": "pack-4.json",
+      "count": 2400,
+      "minRating": 1800,
+      "maxRating": 2199
+    },
+    {
+      "file": "pack-5.json",
+      "count": 3847,
+      "minRating": 2200,
+      "maxRating": 2897
+    }
+  ]
+}

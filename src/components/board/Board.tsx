@@ -20,18 +20,21 @@ export interface BoardProps {
   onMove?: (from: Square, to: Square, promotion?: PromotionPiece) => boolean
   /** Šipky (např. nápověda dalšího tahu) */
   arrows?: { from: string; to: string; color?: string }[]
+  /** Zvýrazněná pole (např. nápověda – figura, kterou táhnout) */
+  highlights?: string[]
 }
 
 const LAST_MOVE: CSSProperties = { backgroundColor: 'rgba(205, 210, 106, 0.6)' }
 const SELECTED: CSSProperties = { backgroundColor: 'rgba(20, 85, 30, 0.45)' }
 const CHECK: CSSProperties = {
-  background: 'radial-gradient(circle, rgba(220,38,38,0.85) 25%, rgba(220,38,38,0) 75%)',
+  backgroundImage: 'radial-gradient(circle, rgba(220,38,38,0.85) 25%, rgba(220,38,38,0) 75%)',
 }
+const HIGHLIGHT: CSSProperties = { boxShadow: 'inset 0 0 0 4px rgba(37, 99, 235, 0.85)' }
 const TARGET: CSSProperties = {
-  background: 'radial-gradient(circle, rgba(20,85,30,0.5) 22%, transparent 24%)',
+  backgroundImage: 'radial-gradient(circle, rgba(20,85,30,0.5) 22%, transparent 24%)',
 }
 const TARGET_CAPTURE: CSSProperties = {
-  background: 'radial-gradient(circle, transparent 58%, rgba(20,85,30,0.5) 60%)',
+  backgroundImage: 'radial-gradient(circle, transparent 58%, rgba(20,85,30,0.5) 60%)',
 }
 
 export function Board({
@@ -41,6 +44,7 @@ export function Board({
   interactive = true,
   onMove,
   arrows = [],
+  highlights = [],
 }: BoardProps) {
   const [selected, setSelected] = useState<Square | null>(null)
   const [pending, setPending] = useState<{ from: Square; to: Square } | null>(null)
@@ -64,12 +68,13 @@ export function Board({
     }
     const king = checkedKingSquare(fen)
     if (king) styles[king] = { ...styles[king], ...CHECK }
+    for (const h of highlights) styles[h] = { ...styles[h], ...HIGHLIGHT }
     if (selected) styles[selected] = SELECTED
     for (const t of targets) {
       styles[t] = { ...styles[t], ...(occupied.has(t) ? TARGET_CAPTURE : TARGET) }
     }
     return styles
-  }, [fen, lastMove, selected, targets, occupied])
+  }, [fen, lastMove, selected, targets, occupied, highlights])
 
   function attempt(from: Square, to: Square): boolean {
     if (!onMove) return false

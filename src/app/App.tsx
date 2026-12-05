@@ -3,6 +3,8 @@ import { Layout } from './Layout'
 import { HomePage } from '../pages/HomePage'
 import { OpeningsPage } from '../pages/OpeningsPage'
 import { PuzzlesPage } from '../pages/PuzzlesPage'
+import { PuzzleSessionPage } from '../pages/PuzzleSessionPage'
+import { PuzzleRushPage } from '../pages/PuzzleRushPage'
 import { BoardPage } from '../pages/BoardPage'
 import { CoursePage } from '../pages/CoursePage'
 import { TrainerPage } from '../pages/TrainerPage'
@@ -20,6 +22,10 @@ export function App() {
           <Route path="zahajeni/kurz/:id" element={<CoursePage />} />
           <Route path="zahajeni/trenink" element={<TrainerPage />} />
           <Route path="puzzly" element={<PuzzlesPage />} />
+          <Route path="puzzly/trenink" element={<PuzzleSessionPage mode="trenink" />} />
+          <Route path="puzzly/denni" element={<PuzzleSessionPage mode="denni" />} />
+          <Route path="puzzly/chyby" element={<PuzzleSessionPage mode="chyby" />} />
+          <Route path="puzzly/rush" element={<PuzzleRushPage />} />
           <Route path="sachovnice" element={<BoardPage />} />
           <Route path="statistiky" element={<StatsPage />} />
           <Route path="nastaveni" element={<SettingsPage />} />

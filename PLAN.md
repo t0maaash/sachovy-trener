@@ -146,11 +146,11 @@ Profile      { puzzleRating, ratingDeviation, volatility, streak, lastActiveDay,
 
 ### Fáze 3 – Puzzly (1–2 týdny)
 
-- [ ] Skript `build-puzzles.ts` – stažení, filtrace (popularita, počet her), rozdělení podle ratingu do balíků
-- [ ] Import do IndexedDB při prvním spuštění (s progress barem)
-- [ ] Řešení puzzlu (tah soupeře → tahy uživatele → kontrola)
-- [ ] Glicko‑2 rating, výběr puzzlu podle ratingu
-- [ ] Tematický trénink, režim Rush, denní puzzle, opakování chyb
+- [x] Skript `scripts/build-puzzles.mjs` – streamované stažení, filtrace (popularita, počet her), ~14 600 puzzlů v 5 balících podle ratingu
+- [x] Import do IndexedDB při prvním spuštění (s progress barem)
+- [x] Řešení puzzlu (tah soupeře → tahy uživatele → kontrola, uznání alternativního matu, nápověda, ukázka řešení)
+- [x] Glicko‑2 rating, výběr puzzlu podle ratingu
+- [x] Tematický trénink, režim Rush, denní puzzle, opakování chyb (zatím podle posledního pokusu, FSRS ve fázi 4)
 
 ### Fáze 4 – Opakování a pokrok (1 týden)
 
