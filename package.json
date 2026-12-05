@@ -11,7 +11,8 @@
     "format": "prettier --write .",
     "test": "vitest run",
     "test:watch": "vitest",
-    "data:openings": "node scripts/build-openings.mjs"
+    "data:openings": "node scripts/build-openings.mjs",
+    "data:puzzles": "node scripts/build-puzzles.mjs"
   },
   "dependencies": {
     "chess.js": "^1.4.0",
@@ -36,6 +37,7 @@
     "eslint-plugin-react-hooks": "^7.1.1",
     "eslint-plugin-react-refresh": "^0.5.8",
     "fake-indexeddb": "^6.2.9",
+    "fzstd": "^0.1.1",
     "globals": "^17.15.0",
     "jsdom": "^26.1.0",
     "prettier": "^3.10.2",
