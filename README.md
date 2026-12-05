@@ -8,4 +8,25 @@ Webová aplikace (PWA) pro učení **šachových zahájení** a trénink **šach
 
 Podrobný plán vývoje najdeš v [PLAN.md](PLAN.md).
 
-**Stav:** plánování – fáze 0.
+**Stav:** hotová fáze 0 (kostra aplikace) a fáze 1 (šachovnice a pravidla).
+
+## Spuštění
+
+Potřebuješ [Node.js](https://nodejs.org/) 20 nebo novější (doporučeno 22 LTS).
+
+```bash
+npm install
+npm run dev       # vývojový server na http://localhost:5173/sachovy-trener/
+npm test          # testy (Vitest)
+npm run lint      # ESLint
+npm run build     # produkční build do složky dist/
+```
+
+## Nasazení
+
+Každý push do větve `main` spustí GitHub Actions: lint, testy, build a nasazení na GitHub Pages.
+V nastavení repozitáře je potřeba jednou zapnout **Settings → Pages → Source: GitHub Actions**.
+
+## Technologie
+
+React 19 · TypeScript · Vite · Tailwind CSS 4 · chess.js · react-chessboard · React Router · Vitest
